@@ -1,0 +1,5 @@
+streamlit>=1.35
+google-genai>=1.0
+pandas>=2.2
+plotly>=5.22
+python-dotenv>=1.0
