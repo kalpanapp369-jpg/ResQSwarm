@@ -48,6 +48,14 @@ from services.route_service import RouteService
 from services.weather_service import WeatherService
 
 load_dotenv()
+try:
+    cloud_secrets = st.secrets
+except Exception:
+    cloud_secrets = {}
+for setting_name in ("GEMINI_API_KEY", "GEMINI_MODEL", "RESQSWARM_DB_PATH"):
+    if not os.getenv(setting_name) and setting_name in cloud_secrets:
+        os.environ[setting_name] = str(cloud_secrets[setting_name])
+
 st.set_page_config(page_title="ResQSwarm | Emergency Operations", page_icon="RS", layout="wide")
 px.defaults.template = "plotly_white"
 px.defaults.color_discrete_sequence = ["#C64046", "#224F3D", "#D28A32", "#356C87", "#7C8B83", "#73566D"]
